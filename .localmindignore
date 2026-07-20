@@ -1,0 +1,2 @@
+# Extra LocalMind ignore patterns (gitignore syntax).
+# Project build artifacts and deps are already excluded by defaults.

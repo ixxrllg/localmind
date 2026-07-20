@@ -1,0 +1,69 @@
+{
+  "name": "localmind",
+  "version": "0.1.0",
+  "description": "Give every AI agent perfect memory of your codebase — offline. Local knowledge + context engine with CLI and MCP.",
+  "type": "module",
+  "bin": {
+    "localmind": "./dist/bin/localmind.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx src/bin/localmind.ts",
+    "start": "node dist/bin/localmind.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "keywords": [
+    "localmind",
+    "mcp",
+    "rag",
+    "codebase",
+    "ai-agent",
+    "embeddings",
+    "bm25",
+    "self-hosted",
+    "cli",
+    "context-engine"
+  ],
+  "author": "ixxrllg",
+  "license": "MIT",
+  "homepage": "https://github.com/ixxrllg/localmind#readme",
+  "bugs": {
+    "url": "https://github.com/ixxrllg/localmind/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ixxrllg/localmind.git"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "commander": "^13.1.0",
+    "ignore": "^7.0.4",
+    "picocolors": "^1.1.1",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.9"
+  }
+}
