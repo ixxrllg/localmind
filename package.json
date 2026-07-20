@@ -1,10 +1,10 @@
 {
-  "name": "localmind",
+  "name": "@ixxrllg/localmind",
   "version": "0.1.0",
   "description": "Give every AI agent perfect memory of your codebase — offline. Local knowledge + context engine with CLI and MCP.",
   "type": "module",
   "bin": {
-    "localmind": "./dist/bin/localmind.js"
+    "localmind": "dist/bin/localmind.js"
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -52,6 +52,9 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ixxrllg/localmind.git"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.12.1",

@@ -4,6 +4,7 @@
 
 LocalMind is a local-first knowledge & context engine for developers and AI coding agents. It indexes your repository into a searchable knowledge base (BM25 + optional embeddings), builds a lightweight import graph, answers questions with citations, and exposes everything through a **CLI** and an **MCP server**.
 
+[![npm](https://img.shields.io/npm/v/@ixxrllg/localmind.svg)](https://www.npmjs.com/package/@ixxrllg/localmind)
 [![Node.js](https://img.shields.io/badge/node-%3E%3D22.5-brightgreen)](https://nodejs.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![MCP](https://img.shields.io/badge/MCP-ready-purple)](https://modelcontextprotocol.io/)
@@ -29,27 +30,35 @@ Works **without API keys**. Optional OpenAI or Ollama for embeddings and generat
 
 **Requirements:** Node.js ≥ 22.5
 
-```bash
-git clone https://github.com/ixxrllg/localmind.git
-cd localmind
-npm install
-npm run build
-
-# use on any project
-node dist/bin/localmind.js init --root /path/to/your/project
-node dist/bin/localmind.js index --root /path/to/your/project
-node dist/bin/localmind.js ask "Where is authentication handled?" --root /path/to/your/project
-```
-
-Optional global install from this clone:
+### Install from npm
 
 ```bash
-npm link
+npm install -g @ixxrllg/localmind
+
+# in any project
 localmind init
 localmind index
 localmind ask "Where is authentication handled?"
 localmind search "jwt middleware"
 localmind status
+```
+
+Or without global install:
+
+```bash
+npx @ixxrllg/localmind init
+npx @ixxrllg/localmind index
+npx @ixxrllg/localmind ask "Where is authentication handled?"
+```
+
+### From source
+
+```bash
+git clone https://github.com/ixxrllg/localmind.git
+cd localmind
+npm install
+npm run build
+node dist/bin/localmind.js init --root /path/to/your/project
 ```
 
 ---
@@ -204,7 +213,7 @@ import {
   closeDb,
   search,
   ask,
-} from "localmind";
+} from "@ixxrllg/localmind";
 
 const { config } = initConfig({ root: process.cwd() });
 await runIndex(config, { full: true });
